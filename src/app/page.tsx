@@ -1,0 +1,26 @@
+'use client';
+import { useUser } from '@/firebase/provider';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import LoadingSpinner from '@/components/layout/LoadingSpinner';
+
+export default function Home() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading) {
+      if (user) {
+        router.replace('/board');
+      } else {
+        router.replace('/login');
+      }
+    }
+  }, [user, isUserLoading, router]);
+
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-transparent">
+      <LoadingSpinner />
+    </div>
+  );
+}
